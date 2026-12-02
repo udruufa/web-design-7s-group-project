@@ -1,0 +1,7 @@
+# IDE files
+.vscode/
+.idea/
+
+# system files (macOS/Windows)
+.DS_Store
+Thumbs.db
