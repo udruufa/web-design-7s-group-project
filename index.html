@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta name="description" content="Каркас интерактивного брендбука.">
+  <title>Брендбук — каркас</title>
+
+  <!-- TODO: подключите шрифты проекта (например, Google Fonts) и укажите их в js/modules/typography.js -->
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/brief.css">
+  <link rel="stylesheet" href="css/colors.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/layouts.css">
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- Шапка: логотип, навигация по разделам, действия с черновиком -->
+    <header class="site-header">
+      <a class="brand-mark" href="#brief" aria-label="Брендбук — на главную">
+        <span class="brand-mark__logo" aria-hidden="true"></span>
+        <span class="brand-mark__name">BRAND</span>
+        <span class="brand-mark__edition">BRAND GUIDELINES / ГОД</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Разделы брендбука">
+        <a class="nav-link" href="#brief" data-route="brief">Бриф</a>
+        <a class="nav-link" href="#colors" data-route="colors">Цвет</a>
+        <a class="nav-link" href="#typography" data-route="typography">Типографика</a>
+        <a class="nav-link" href="#layouts" data-route="layouts">Макеты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="button button--quiet button--small" id="load-button" type="button"
+          title="Загрузить сохранённый черновик">
+          <span aria-hidden="true">↻</span><span class="header-action-label">Загрузить</span>
+        </button>
+        <button class="button button--primary button--small" id="save-button" type="button"
+          title="Сохранить черновик в браузере">
+          <span aria-hidden="true">↓</span><span class="header-action-label">Сохранить</span>
+        </button>
+        <button class="button button--quiet button--small" id="reset-button" type="button"
+          title="Вернуть значения по умолчанию">
+          <span aria-hidden="true">×</span><span class="header-action-label">Сбросить</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Статус localStorage -->
+    <div class="storage-row">
+      <p class="storage-status" id="storage-status" role="status" aria-live="polite">Загрузка брендбука…</p>
+      <span class="storage-key">LOCAL DRAFT · brandbook-draft</span>
+    </div>
+
+    <!-- Сюда app.js рендерит активную страницу -->
+    <main class="main-content" id="page-root" tabindex="-1">
+      <noscript>Для работы интерактивного брендбука необходимо включить JavaScript.</noscript>
+    </main>
+
+    <footer class="site-footer">
+      <span>СЛОГАН БРЕНДА</span>
+      <span>Каркас · HTML / CSS / Vanilla JS</span>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
