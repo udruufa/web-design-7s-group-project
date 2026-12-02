@@ -1,0 +1,129 @@
+/* ==========================================================================
+   brief.css — страница «Бриф»
+   ========================================================================== */
+
+.brief-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, .82fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.brief-form-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.brief-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+/* Аудитория, цель и характер — на всю ширину */
+.field--brief:nth-child(3),
+.field--brief:nth-child(4),
+.field--brief:nth-child(5) {
+  grid-column: 1 / -1;
+}
+
+/* ----- Сводка бренда ----- */
+
+.brief-summary {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--page-text) 40%, transparent);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--surface-text);
+}
+
+.brief-summary__top,
+.brief-summary__footer {
+  min-height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.brief-summary__top {
+  border-bottom: 1px solid color-mix(in srgb, var(--surface-text) 20%, transparent);
+}
+
+.brief-summary__footer {
+  border-top: 1px solid color-mix(in srgb, var(--surface-text) 20%, transparent);
+  opacity: .7;
+}
+
+.brief-summary__body {
+  padding: 24px 24px 28px;
+}
+
+.brief-summary__kicker,
+.brief-summary__label {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.brief-summary__label {
+  margin-top: 16px;
+}
+
+.brief-summary__name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: .98;
+  overflow-wrap: anywhere;
+}
+
+.brief-summary__slogan {
+  margin: 12px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.brief-summary__rule {
+  height: 1px;
+  margin: 24px 0;
+  background: color-mix(in srgb, var(--surface-text) 22%, transparent);
+}
+
+.brief-summary__copy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* ----- Адаптив ----- */
+
+@media (max-width: 900px) {
+  .brief-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .brief-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .field--brief:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .brief-summary__body {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,175 @@
+/* ==========================================================================
+   typography.css — страница «Типографика»
+   ========================================================================== */
+
+/* ----- Управление ----- */
+
+.type-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  align-items: end;
+  gap: 20px;
+}
+
+.field--range {
+  gap: 8px;
+}
+
+/* ----- Живой образец ----- */
+
+.type-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.type-preview .panel-heading {
+  margin-bottom: 0;
+}
+
+.type-specimen {
+  min-height: 220px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--surface-text) 18%, transparent);
+  border-radius: 12px;
+  background: var(--page-bg);
+  color: var(--page-text);
+  transition: font-size 160ms ease, font-weight 160ms ease;
+}
+
+.type-specimen__eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.type-specimen__main {
+  max-width: 100%;
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.8em;
+  font-weight: inherit;
+  letter-spacing: -.02em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.type-specimen__alphabet,
+.type-specimen__numbers {
+  margin: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+  opacity: .76;
+  overflow-wrap: anywhere;
+}
+
+.type-specimen__numbers {
+  letter-spacing: .06em;
+}
+
+/* ----- Карточки шрифтов ----- */
+
+.font-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.font-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.font-card__meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.font-card__meta strong {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.font-card__meta span {
+  color: #777777;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.font-card__sample {
+  min-height: 112px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+
+.font-card__description {
+  margin: 0;
+  color: #555555;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.font-card a {
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ----- Адаптив ----- */
+
+@media (max-width: 850px) {
+  .type-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field--range {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .type-controls,
+  .font-pair-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field--range {
+    grid-column: auto;
+  }
+
+  .type-specimen {
+    min-height: 190px;
+    padding: 20px;
+  }
+
+  .font-card__meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+}

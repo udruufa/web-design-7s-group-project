@@ -1,0 +1,554 @@
+/* ==========================================================================
+   common.css — переменные темы, каркас страницы, шапка, кнопки, формы.
+   Переменные цвета (--page-bg … --line) перезаписываются из js/app.js
+   при смене палитры.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Тема (значения по умолчанию = Палитра 1) */
+  --page-bg: #F5F5F5;
+  --page-text: #111111;
+  --surface: #FFFFFF;
+  --surface-text: #111111;
+  --accent: #555555;
+  --accent-text: #FFFFFF;
+  --accent-soft: #BBBBBB;
+  --muted: #777777;
+  --line: #999999;
+
+  /* Отступы */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Шрифт интерфейса. TODO: заменить на шрифт проекта */
+  --font-ui: "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-ui);
+
+  font-family: var(--font-ui);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--page-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--page-text);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* ----- Каркас страницы ----- */
+
+.app-shell {
+  width: min(1440px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--space-12) 0 var(--space-16);
+  outline: none;
+}
+
+/* ----- Шапка ----- */
+
+.site-header {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  border-bottom: 1px solid color-mix(in srgb, var(--page-text) 18%, transparent);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Заглушка логотипа */
+.brand-mark__logo {
+  width: 32px;
+  height: 32px;
+  border: 1px dashed currentColor;
+  border-radius: 6px;
+  opacity: .6;
+}
+
+.brand-mark__name {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.brand-mark__edition,
+.storage-key,
+.eyebrow,
+.panel-index,
+.site-footer,
+.poster-footnote {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.brand-mark__edition {
+  max-width: 96px;
+  line-height: 1.4;
+  opacity: .65;
+}
+
+/* ----- Навигация ----- */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--page-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.nav-link:hover {
+  border-color: color-mix(in srgb, var(--page-text) 24%, transparent);
+}
+
+.nav-link.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* ----- Кнопки ----- */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.button {
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--page-text);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--page-text);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button--small {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  font-size: 12px;
+}
+
+.button--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.button--quiet {
+  border-color: color-mix(in srgb, var(--page-text) 28%, transparent);
+}
+
+.button:focus-visible,
+.nav-link:focus-visible,
+.palette-card:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ----- Строка статуса хранилища ----- */
+
+.storage-row {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: 1px solid color-mix(in srgb, var(--page-text) 12%, transparent);
+}
+
+.storage-status {
+  margin: 0;
+  font-size: 12px;
+  opacity: .76;
+}
+
+.storage-status[data-kind="error"] {
+  color: #C0392B;
+  opacity: 1;
+  font-weight: 700;
+}
+
+.storage-status[data-kind="pending"] {
+  opacity: 1;
+  font-weight: 600;
+}
+
+.storage-key {
+  opacity: .52;
+  white-space: nowrap;
+}
+
+/* ----- Заголовок страницы ----- */
+
+.page-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.page-heading {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  line-height: 1.4;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.page-lead {
+  max-width: 680px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: .76;
+}
+
+/* ----- Панели ----- */
+
+.panel {
+  min-width: 0;
+  padding: var(--space-6);
+  border: 1px solid color-mix(in srgb, #000000 14%, transparent);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--surface-text);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.panel-heading h2,
+.color-detail__header h2 {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+
+.panel-index {
+  color: #777777;
+  white-space: nowrap;
+}
+
+/* ----- Поля форм ----- */
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: #222222;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field-label output {
+  color: #555555;
+  font-variant-numeric: tabular-nums;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid #CCCCCC;
+  border-radius: 8px;
+  outline: none;
+  background-color: #FFFFFF;
+  color: #111111;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.form-control::placeholder {
+  color: #888888;
+  opacity: 1;
+}
+
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.form-control--textarea {
+  min-height: 96px;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+}
+
+.form-select {
+  padding-right: var(--space-10);
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: 16px;
+}
+
+.form-range {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.form-range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.range-scale {
+  display: flex;
+  justify-content: space-between;
+  color: #777777;
+  font-size: 11px;
+}
+
+/* ----- Подвал ----- */
+
+.site-footer {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-top: 1px solid color-mix(in srgb, var(--page-text) 18%, transparent);
+  opacity: .62;
+}
+
+/* ----- Адаптив ----- */
+
+@media (max-width: 1080px) {
+  .app-shell {
+    padding-right: var(--space-6);
+    padding-left: var(--space-6);
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    padding: var(--space-4) 0;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .site-header {
+    gap: var(--space-3);
+  }
+
+  .brand-mark__name {
+    font-size: 22px;
+  }
+
+  .brand-mark__edition {
+    display: none;
+  }
+
+  .header-actions {
+    gap: var(--space-1);
+  }
+
+  .button--small {
+    min-height: 36px;
+    padding: 0 var(--space-2);
+  }
+
+  .header-action-label {
+    display: none;
+  }
+
+  .main-nav {
+    gap: 0;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .nav-link {
+    min-height: 36px;
+    padding: 0 var(--space-3);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .storage-key {
+    display: none;
+  }
+
+  .main-content {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-10);
+  }
+
+  .page-section {
+    gap: var(--space-6);
+  }
+
+  .page-heading h1 {
+    font-size: 34px;
+  }
+
+  .page-lead {
+    font-size: 14px;
+  }
+
+  .panel {
+    padding: var(--space-4);
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-4) 0;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

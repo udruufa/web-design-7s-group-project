@@ -1,0 +1,275 @@
+/* ==========================================================================
+   colors.css — страница «Цвет»
+   ========================================================================== */
+
+/* ----- Выбор палитры ----- */
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.palette-card {
+  min-height: 176px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  border: 1px solid color-mix(in srgb, var(--page-text) 22%, transparent);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--surface-text);
+  text-align: left;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.palette-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.palette-card.is-selected {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.palette-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.palette-card__name {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.palette-card__check {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #EEEEEE;
+  color: #111111;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.palette-card.is-selected .palette-card__check {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.palette-mini-swatches {
+  display: flex;
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, .12);
+  border-radius: 8px;
+}
+
+.palette-mini-swatch {
+  flex: 1;
+  background: var(--swatch-color);
+}
+
+.palette-card__note {
+  min-height: 36px;
+  color: #555555;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.palette-card__action {
+  margin-top: auto;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+/* ----- Детали активной палитры ----- */
+
+.color-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.color-detail__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.color-detail__header p:last-child {
+  margin: 8px 0 0;
+  color: #666666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Живое превью палитры */
+.color-live-preview {
+  min-height: 220px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, .12);
+  border-radius: 12px;
+  background: var(--preview-bg);
+  color: var(--preview-ink);
+}
+
+.color-live-preview__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.color-live-preview__top span:last-child {
+  opacity: .65;
+}
+
+.color-live-preview__main {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.color-live-preview__main strong {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: .98;
+}
+
+.color-live-preview__main span {
+  max-width: 180px;
+  padding-bottom: 4px;
+  color: var(--preview-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.color-live-preview__bottom {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  height: 30px;
+}
+
+.color-live-preview__bottom i {
+  flex: 1;
+  background: var(--preview-accent);
+}
+
+.color-live-preview__bottom i:nth-child(1) {
+  height: 14px;
+}
+
+.color-live-preview__bottom i:nth-child(2) {
+  height: 28px;
+  background: var(--preview-soft);
+}
+
+.color-live-preview__bottom i:nth-child(3) {
+  height: 20px;
+}
+
+.color-live-preview__bottom i:nth-child(4) {
+  height: 24px;
+  background: var(--preview-soft);
+}
+
+/* Образцы цветов */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.swatch-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 4px;
+}
+
+.swatch-chip {
+  width: 36px;
+  height: 36px;
+  grid-row: span 3;
+  border: 1px solid rgba(0, 0, 0, .15);
+  border-radius: 8px;
+  background: var(--swatch-color);
+}
+
+.swatch-name {
+  overflow: hidden;
+  color: #111111;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.swatch-item code {
+  color: #555555;
+  font-size: 10px;
+}
+
+.swatch-role {
+  color: #777777;
+  font-size: 10px;
+}
+
+/* ----- Адаптив ----- */
+
+@media (max-width: 900px) {
+  .palette-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .palette-card,
+  .palette-card__note {
+    min-height: 0;
+  }
+
+  .swatch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .color-live-preview {
+    min-height: 190px;
+    padding: 16px;
+  }
+
+  .color-live-preview__main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .swatch-grid {
+    grid-template-columns: 1fr;
+  }
+}
