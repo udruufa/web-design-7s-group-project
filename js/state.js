@@ -16,7 +16,7 @@ export const DEFAULT_STATE = Object.freeze({
   character: "Характер бренда",
 
   // --- Цвет ---
-  paletteId: "palette-1",
+  paletteId: "light",
 
   // --- Типографика ---
   fontId: "font-1",
@@ -30,7 +30,7 @@ export const DEFAULT_STATE = Object.freeze({
 
 // Допустимые значения. При добавлении палитры/шрифта/макета в модулях
 // не забудьте добавить его id и сюда.
-const ALLOWED_PALETTES = new Set(["palette-1", "palette-2", "palette-3"]);
+const ALLOWED_PALETTES = new Set(["light", "energy", "flow"]);
 const ALLOWED_FONTS = new Set(["font-1", "font-2"]);
 const ALLOWED_LAYOUTS = new Set(["layout-1", "layout-2", "layout-3"]);
 const ALLOWED_WEIGHTS = [400, 500, 600, 700, 800];
