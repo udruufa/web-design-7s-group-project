@@ -16,14 +16,14 @@ export const DEFAULT_STATE = Object.freeze({
   previewText: "Пример текста для предпросмотра",
 
   // --- Макеты ---
-  layoutId: "layout-1"
+  layoutId: "hero-banner"
 });
 
 // Допустимые значения. При добавлении палитры/шрифта/макета в модулях
 // не забудьте добавить его id и сюда.
 const ALLOWED_PALETTES = new Set(["light", "energy", "flow"]);
 const ALLOWED_FONTS = new Set(["font-1", "font-2"]);
-const ALLOWED_LAYOUTS = new Set(["layout-1", "layout-2", "layout-3"]);
+const ALLOWED_LAYOUTS = new Set(["hero-banner", "split-poster", "pulse-poster"]);
 const ALLOWED_WEIGHTS = [400, 500, 600, 700, 800];
 const STATE_KEYS = Object.keys(DEFAULT_STATE);
 
