@@ -1,16 +1,3 @@
-/**
- * Точка входа: hash-роутер, подключение store, кнопки сохранения/загрузки/сброса.
- *
- * Контракт страницы (js/modules/<page>.js) — три функции:
- *   render<Page>(state)        -> строка HTML
- *   bind<Page>(root, store)    -> навешивает обработчики, возвращает функцию очистки
- *   update<Page>(root, state)  -> точечно обновляет DOM при изменении состояния
- *
- * Чтобы добавить новую страницу:
- *   1) создайте js/modules/<page>.js с тремя функциями выше;
- *   2) импортируйте их здесь и добавьте в объект `pages`;
- *   3) добавьте ссылку с data-route="<page>" в навигацию index.html.
- */
 import { DEFAULT_STATE, createStore } from "./state.js";
 import { readDraft, saveDraft, clearDraft } from "./storage.js";
 import { getPalette } from "./modules/colors.js";
@@ -43,7 +30,6 @@ function setStatus(message, kind = "success") {
   statusNode.dataset.kind = kind;
 }
 
-/** Переносит активную палитру в CSS-переменные :root. */
 function applyTheme(state) {
   const palette = getPalette(state.paletteId);
   const root = document.documentElement;

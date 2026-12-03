@@ -1,26 +1,23 @@
+/**
+ * Единый источник состояния приложения.
+ * Все страницы читают данные из store и отправляют изменения через setState().
+ */
+
 export const DEFAULT_STATE = Object.freeze({
-  // --- Бриф ---
   name: "EAZE",
   slogan: "Двигайся в своём ритме.",
   audience: "Люди 25–35 лет, спортсмены и сторонники активного образа жизни",
   goal: "Объединить стиль, комфорт и универсальность",
   character: "Динамичный, уверенный, современный, вдохновляющий",
-
-  // --- Цвет ---
+  // Значение light оставлено как в заданных демоданных; в интерфейсе оно называется Essential.
   paletteId: "light",
-
-  // --- Типографика ---
   fontId: "Golos Text",
   fontSize: 16,
   fontWeight: 400,
-  previewText: "«Создано ради движения.»",
-
-  // --- Макеты ---
-  layoutId: "hero-banner"
+  layoutId: "hero-banner",
+  previewText: "«Создано ради движения.»"
 });
 
-// Допустимые значения. При добавлении палитры/шрифта/макета в модулях
-// не забудьте добавить его id и сюда.
 const ALLOWED_PALETTES = new Set(["light", "energy", "flow"]);
 const ALLOWED_FONTS = new Set(["Manrope", "Golos Text"]);
 const ALLOWED_LAYOUTS = new Set(["hero-banner", "split-poster", "pulse-poster"]);
@@ -55,7 +52,7 @@ export function normalizeState(candidate = {}) {
   safe.fontWeight = nearestWeight(merged.fontWeight);
   safe.layoutId = ALLOWED_LAYOUTS.has(merged.layoutId) ? merged.layoutId : DEFAULT_STATE.layoutId;
 
-  // Не допускаем появления полей, не входящих в общую модель.
+  // Не допускаем появления полей, не входящих в согласованную общую модель.
   return Object.fromEntries(STATE_KEYS.map((key) => [key, safe[key]]));
 }
 
@@ -63,16 +60,15 @@ export function createStore(initialState = DEFAULT_STATE) {
   let currentState = normalizeState(initialState);
   const listeners = new Set();
 
-  function getState() {
-    return { ...currentState };
-  }
-
   function notify() {
     const snapshot = getState();
     listeners.forEach((listener) => listener(snapshot));
   }
 
-  /** Частичное обновление: store.setState({ name: "Новое имя" }) */
+  function getState() {
+    return { ...currentState };
+  }
+
   function setState(patch) {
     if (!patch || typeof patch !== "object") return getState();
     currentState = normalizeState({ ...currentState, ...patch });
@@ -80,7 +76,6 @@ export function createStore(initialState = DEFAULT_STATE) {
     return getState();
   }
 
-  /** Полная замена состояния (загрузка черновика). */
   function replaceState(nextState) {
     currentState = normalizeState(nextState);
     notify();
