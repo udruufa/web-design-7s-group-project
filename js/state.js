@@ -1,12 +1,3 @@
-/**
- * Единый источник состояния приложения.
- * Все страницы читают данные из store и отправляют изменения через setState().
- *
- * Чтобы добавить новое поле в общую модель:
- *   1) добавьте его в DEFAULT_STATE;
- *   2) добавьте проверку в normalizeState().
- */
-
 export const DEFAULT_STATE = Object.freeze({
   // --- Бриф ---
   name: "Название бренда",
@@ -19,10 +10,10 @@ export const DEFAULT_STATE = Object.freeze({
   paletteId: "light",
 
   // --- Типографика ---
-  fontId: "font-1",
+  fontId: "Golos Text",
   fontSize: 16,
   fontWeight: 400,
-  previewText: "Пример текста для предпросмотра",
+  previewText: "«Создано ради движения.»",
 
   // --- Макеты ---
   layoutId: "layout-1"
@@ -31,7 +22,7 @@ export const DEFAULT_STATE = Object.freeze({
 // Допустимые значения. При добавлении палитры/шрифта/макета в модулях
 // не забудьте добавить его id и сюда.
 const ALLOWED_PALETTES = new Set(["light", "energy", "flow"]);
-const ALLOWED_FONTS = new Set(["font-1", "font-2"]);
+const ALLOWED_FONTS = new Set(["Manrope", "Golos Text"]);
 const ALLOWED_LAYOUTS = new Set(["layout-1", "layout-2", "layout-3"]);
 const ALLOWED_WEIGHTS = [400, 500, 600, 700, 800];
 const STATE_KEYS = Object.keys(DEFAULT_STATE);
