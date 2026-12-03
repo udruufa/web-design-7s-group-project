@@ -1,10 +1,5 @@
 import { escapeHTML } from "../state.js";
 
-/**
- * Страница 01 — Бриф.
- * Поля формы описываются массивом FIELDS: чтобы добавить поле,
- * добавьте объект сюда и ключ в DEFAULT_STATE / normalizeState (js/state.js).
- */
 const FIELDS = [
   { key: "name", label: "Название бренда", type: "input", hint: "Короткое имя бренда" },
   { key: "slogan", label: "Слоган", type: "input", hint: "Фраза, которая передаёт характер бренда" },
@@ -27,27 +22,20 @@ export function renderBrief(state) {
       <div class="page-heading">
         <p class="eyebrow">01 / BRAND FOUNDATION</p>
         <h1>Бриф бренда</h1>
-        <p class="page-lead">Заголовок-описание страницы. Введённые здесь данные используются в остальных разделах и в макетах.</p>
+        <p class="page-lead">Зафиксируйте основу EAZE. Эти данные используются в остальных разделах и в макетах.</p>
       </div>
-
       <div class="brief-grid">
-        <!-- Форма -->
         <section class="panel brief-form-panel" aria-labelledby="brief-form-title">
           <div class="panel-heading">
-            <div>
-              <p class="eyebrow">PROJECT INPUT</p>
-              <h2 id="brief-form-title">Исходные данные</h2>
-            </div>
+            <div><p class="eyebrow">PROJECT INPUT</p><h2 id="brief-form-title">Исходные данные</h2></div>
             <span class="panel-index">01—05</span>
           </div>
           <div class="brief-fields">${fields}</div>
         </section>
-
-        <!-- Сводка (обновляется по мере ввода) -->
         <aside class="brief-summary" aria-label="Краткое описание бренда">
           <div class="brief-summary__top"><span>BRAND SNAPSHOT</span><span>↓</span></div>
           <div class="brief-summary__body">
-            <p class="brief-summary__kicker">КАТЕГОРИЯ / НАПРАВЛЕНИЕ</p>
+            <p class="brief-summary__kicker">ACTIVEWEAR / EVERYDAY</p>
             <p class="brief-summary__name" data-preview="name">${escapeHTML(state.name)}</p>
             <p class="brief-summary__slogan" data-preview="slogan">${escapeHTML(state.slogan)}</p>
             <div class="brief-summary__rule"></div>
@@ -58,7 +46,7 @@ export function renderBrief(state) {
             <p class="brief-summary__label">PERSONALITY</p>
             <p class="brief-summary__copy" data-preview="character">${escapeHTML(state.character)}</p>
           </div>
-          <div class="brief-summary__footer"><span>СЛОГАН БРЕНДА</span><span>BRAND / ГОД</span></div>
+          <div class="brief-summary__footer"><span>MOVE IN YOUR RHYTHM.</span><span>EAZE / 2026</span></div>
         </aside>
       </div>
     </section>`;
@@ -78,10 +66,5 @@ export function updateBrief(root, state) {
   FIELDS.forEach(({ key }) => {
     const preview = root.querySelector(`[data-preview="${key}"]`);
     if (preview) preview.textContent = state[key];
-
-    // Синхронизируем поле формы (например, после кнопки «Загрузить»),
-    // но не трогаем то, в которое сейчас вводится текст.
-    const control = root.querySelector(`[data-state-field="${key}"]`);
-    if (control && document.activeElement !== control) control.value = state[key];
   });
 }
