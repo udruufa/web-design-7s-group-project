@@ -1,8 +1,21 @@
-/* ==========================================================================
-   colors.css — страница «Цвет»
-   ========================================================================== */
+.colors-toolbar,
+.layout-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
 
-/* ----- Выбор палитры ----- */
+.field--inline {
+  width: min(360px, 100%);
+}
+
+.colors-toolbar__hint,
+.layout-toolbar__note {
+  padding-bottom: 12px;
+  color: #666666;
+  font-size: 12px;
+}
 
 .palette-grid {
   display: grid;
@@ -32,7 +45,8 @@
 
 .palette-card.is-selected {
   border: 2px solid var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  padding: 20px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .palette-card__top {
@@ -43,10 +57,10 @@
 }
 
 .palette-card__name {
-  font-family: var(--font-heading);
-  font-size: 18px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: -.02em;
+  letter-spacing: -.04em;
 }
 
 .palette-card__check {
@@ -55,15 +69,14 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #EEEEEE;
-  color: #111111;
+  background: #F1F1F1;
+  color: #000000;
   font-size: 15px;
   font-weight: 800;
 }
 
 .palette-card.is-selected .palette-card__check {
   background: var(--accent);
-  color: var(--accent-text);
 }
 
 .palette-mini-swatches {
@@ -88,12 +101,15 @@
 
 .palette-card__action {
   margin-top: auto;
+  color: #000000;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .04em;
 }
 
-/* ----- Детали активной палитры ----- */
+.palette-card.is-selected .palette-card__action {
+  color: #D62F16;
+}
 
 .color-detail {
   display: flex;
@@ -115,15 +131,13 @@
   line-height: 1.5;
 }
 
-/* Живое превью палитры */
 .color-live-preview {
-  min-height: 220px;
+  min-height: 244px;
   padding: 20px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, .12);
   border-radius: 12px;
   background: var(--preview-bg);
   color: var(--preview-ink);
@@ -151,11 +165,11 @@
 }
 
 .color-live-preview__main strong {
-  font-family: var(--font-heading);
-  font-size: clamp(28px, 4.5vw, 48px);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(32px, 5vw, 56px);
   font-weight: 800;
-  letter-spacing: -.04em;
-  line-height: .98;
+  letter-spacing: -.07em;
+  line-height: .92;
 }
 
 .color-live-preview__main span {
@@ -174,29 +188,51 @@
 }
 
 .color-live-preview__bottom i {
+  width: 8px;
+  height: calc(8px + (var(--bar, 0) * 1px));
   flex: 1;
   background: var(--preview-accent);
 }
 
 .color-live-preview__bottom i:nth-child(1) {
-  height: 14px;
+  height: 12px;
 }
 
 .color-live-preview__bottom i:nth-child(2) {
-  height: 28px;
-  background: var(--preview-soft);
+  height: 20px;
+  background: var(--preview-support0);
 }
 
 .color-live-preview__bottom i:nth-child(3) {
-  height: 20px;
+  height: 28px;
+  background: var(--preview-support3);
 }
 
 .color-live-preview__bottom i:nth-child(4) {
+  height: 16px;
+  background: var(--preview-soft);
+}
+
+.color-live-preview__bottom i:nth-child(5) {
+  height: 26px;
+  background: var(--preview-support0);
+}
+
+.color-live-preview__bottom i:nth-child(6) {
+  height: 14px;
+  background: var(--preview-support1);
+}
+
+.color-live-preview__bottom i:nth-child(7) {
   height: 24px;
   background: var(--preview-soft);
 }
 
-/* Образцы цветов */
+.color-live-preview__bottom i:nth-child(8) {
+  height: 18px;
+  background: var(--preview-support2);
+}
+
 .swatch-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -240,14 +276,15 @@
   font-size: 10px;
 }
 
-/* ----- Адаптив ----- */
-
 @media (max-width: 900px) {
   .palette-grid {
     grid-template-columns: 1fr;
   }
 
-  .palette-card,
+  .palette-card {
+    min-height: 0;
+  }
+
   .palette-card__note {
     min-height: 0;
   }
@@ -258,15 +295,36 @@
 }
 
 @media (max-width: 560px) {
+
+  .colors-toolbar,
+  .layout-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .colors-toolbar__hint,
+  .layout-toolbar__note {
+    padding-bottom: 0;
+  }
+
   .color-live-preview {
-    min-height: 190px;
+    min-height: 200px;
     padding: 16px;
+  }
+
+  .color-live-preview__top {
+    font-size: 8px;
   }
 
   .color-live-preview__main {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .color-live-preview__main strong {
+    font-size: 38px;
   }
 
   .swatch-grid {
