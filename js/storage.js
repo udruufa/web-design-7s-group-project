@@ -21,14 +21,14 @@ export function readDraft() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw === null) {
-      return { ok: true, found: false, state: null, message: "Сохранённый черновик не найден. Используются значения по умолчанию." };
+      return { ok: true, found: false, state: null, message: "Сохранённый черновик не найден. Используются демоданные." };
     }
 
     let parsed;
     try {
       parsed = JSON.parse(raw);
     } catch {
-      return { ok: false, found: false, state: null, message: "Сохранённый черновик повреждён. Используются значения по умолчанию." };
+      return { ok: false, found: false, state: null, message: "Сохранённый черновик повреждён. Используются демоданные." };
     }
 
     return {
@@ -62,7 +62,7 @@ export function saveDraft(state) {
 export function clearDraft() {
   try {
     window.localStorage.removeItem(STORAGE_KEY);
-    return { ok: true, message: "Черновик удалён. Восстановлены значения по умолчанию." };
+    return { ok: true, message: "Черновик удалён. Восстановлены демоданные." };
   } catch (error) {
     return {
       ok: false,

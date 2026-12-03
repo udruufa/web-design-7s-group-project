@@ -1,24 +1,16 @@
-/* ==========================================================================
-   common.css — переменные темы, каркас страницы, шапка, кнопки, формы.
-   Переменные цвета (--page-bg … --line) перезаписываются из js/app.js
-   при смене палитры.
-   ========================================================================== */
-
 :root {
   color-scheme: light;
-
-  /* Тема (значения по умолчанию = Палитра 1) */
-  --page-bg: #F5F5F5;
-  --page-text: #111111;
+  --page-bg: #F8F8F2;
+  --page-text: #000000;
   --surface: #FFFFFF;
-  --surface-text: #111111;
-  --accent: #555555;
-  --accent-text: #FFFFFF;
-  --accent-soft: #BBBBBB;
-  --muted: #777777;
-  --line: #999999;
+  --surface-text: #000000;
+  --accent: #FF3300;
+  --accent-text: #000000;
+  --accent-soft: #FFCA00;
+  --accent-support: #FFCCFF;
+  --muted: #826E50;
+  --line: #826E50;
 
-  /* Отступы */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -29,15 +21,13 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
+  --space-20: 80px;
 
-  /* Шрифт интерфейса. TODO: заменить на шрифт проекта */
-  --font-ui: "Helvetica Neue", Arial, sans-serif;
-  --font-heading: var(--font-ui);
-
-  font-family: var(--font-ui);
+  font-family: "Golos Text", Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -66,6 +56,11 @@ textarea {
   font: inherit;
 }
 
+button,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
 button {
   cursor: pointer;
 }
@@ -73,8 +68,6 @@ button {
 a {
   color: inherit;
 }
-
-/* ----- Каркас страницы ----- */
 
 .app-shell {
   width: min(1440px, 100%);
@@ -84,14 +77,6 @@ a {
   display: flex;
   flex-direction: column;
 }
-
-.main-content {
-  flex: 1;
-  padding: var(--space-12) 0 var(--space-16);
-  outline: none;
-}
-
-/* ----- Шапка ----- */
 
 .site-header {
   min-height: 88px;
@@ -110,20 +95,11 @@ a {
   white-space: nowrap;
 }
 
-/* Заглушка логотипа */
-.brand-mark__logo {
-  width: 32px;
-  height: 32px;
-  border: 1px dashed currentColor;
-  border-radius: 6px;
-  opacity: .6;
-}
-
 .brand-mark__name {
-  font-family: var(--font-heading);
-  font-size: 26px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 30px;
   font-weight: 800;
-  letter-spacing: -.04em;
+  letter-spacing: -2px;
   line-height: 1;
 }
 
@@ -144,8 +120,6 @@ a {
   line-height: 1.4;
   opacity: .65;
 }
-
-/* ----- Навигация ----- */
 
 .main-nav {
   display: flex;
@@ -178,8 +152,6 @@ a {
   background: var(--accent);
   color: var(--accent-text);
 }
-
-/* ----- Кнопки ----- */
 
 .header-actions {
   display: flex;
@@ -235,8 +207,6 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-/* ----- Строка статуса хранилища ----- */
-
 .storage-row {
   min-height: 40px;
   display: flex;
@@ -248,27 +218,34 @@ a:focus-visible {
 
 .storage-status {
   margin: 0;
+  color: var(--page-text);
   font-size: 12px;
   opacity: .76;
 }
 
 .storage-status[data-kind="error"] {
-  color: #C0392B;
+  color: #D62F16;
   opacity: 1;
   font-weight: 700;
 }
 
 .storage-status[data-kind="pending"] {
+  color: var(--page-text);
   opacity: 1;
   font-weight: 600;
 }
 
 .storage-key {
+  color: var(--page-text);
   opacity: .52;
   white-space: nowrap;
 }
 
-/* ----- Заголовок страницы ----- */
+.main-content {
+  flex: 1;
+  padding: var(--space-12) 0 var(--space-16);
+  outline: none;
+}
 
 .page-section {
   display: flex;
@@ -292,11 +269,11 @@ a:focus-visible {
 
 .page-heading h1 {
   margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(36px, 5vw, 56px);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
   font-weight: 800;
-  letter-spacing: -.04em;
-  line-height: 1;
+  letter-spacing: -.065em;
+  line-height: .98;
 }
 
 .page-lead {
@@ -307,15 +284,14 @@ a:focus-visible {
   opacity: .76;
 }
 
-/* ----- Панели ----- */
-
 .panel {
   min-width: 0;
   padding: var(--space-6);
-  border: 1px solid color-mix(in srgb, #000000 14%, transparent);
-  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, #000000 12%, transparent);
+  border-radius: 16px;
   background: var(--surface);
   color: var(--surface-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .035);
 }
 
 .panel-heading {
@@ -329,10 +305,10 @@ a:focus-visible {
 .panel-heading h2,
 .color-detail__header h2 {
   margin: var(--space-2) 0 0;
-  font-family: var(--font-heading);
-  font-size: 22px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: -.02em;
+  letter-spacing: -.04em;
   line-height: 1.1;
 }
 
@@ -340,8 +316,6 @@ a:focus-visible {
   color: #777777;
   white-space: nowrap;
 }
-
-/* ----- Поля форм ----- */
 
 .field {
   min-width: 0;
@@ -369,24 +343,24 @@ a:focus-visible {
   width: 100%;
   min-height: 48px;
   padding: 0 var(--space-4);
-  border: 1px solid #CCCCCC;
+  border: 1px solid #D0D0D0;
   border-radius: 8px;
   outline: none;
   background-color: #FFFFFF;
-  color: #111111;
+  color: #000000;
   font-size: 14px;
   line-height: 1.4;
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .form-control::placeholder {
-  color: #888888;
+  color: #777777;
   opacity: 1;
 }
 
 .form-control:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .form-control--textarea {
@@ -460,22 +434,6 @@ a:focus-visible {
   font-size: 11px;
 }
 
-.brief-summary__top span:last-child,
-.brief-summary__kicker,
-.brief-summary__label {
-  color: var(--accent);
-}
-
-.brief-summary__slogan {
-  color: var(--accent-soft);
-}
-
-.brief-summary__label {
-  color: var(--accent-support);
-}
-
-/* ----- Подвал ----- */
-
 .site-footer {
   min-height: 56px;
   display: flex;
@@ -483,10 +441,25 @@ a:focus-visible {
   justify-content: space-between;
   gap: var(--space-4);
   border-top: 1px solid color-mix(in srgb, var(--page-text) 18%, transparent);
+  color: var(--page-text);
   opacity: .62;
 }
 
-/* ----- Адаптив ----- */
+.brief-summary__top span:last-child,
+.brief-summary__kicker,
+.brief-summary__label,
+.type-specimen__eyebrow {
+  color: var(--accent);
+}
+
+.brief-summary__slogan,
+.type-specimen__main {
+  color: var(--accent-soft);
+}
+
+.brief-summary__label {
+  color: var(--accent-support);
+}
 
 @media (max-width: 1080px) {
   .app-shell {
@@ -521,11 +494,11 @@ a:focus-visible {
   }
 
   .brand-mark__name {
-    font-size: 22px;
+    font-size: 26px;
   }
 
   .brand-mark__edition {
-    display: none;
+    font-size: 9px;
   }
 
   .header-actions {
@@ -568,7 +541,7 @@ a:focus-visible {
   }
 
   .page-heading h1 {
-    font-size: 34px;
+    font-size: 40px;
   }
 
   .page-lead {
@@ -577,6 +550,12 @@ a:focus-visible {
 
   .panel {
     padding: var(--space-4);
+    border-radius: 12px;
+  }
+
+  .panel-heading h2,
+  .color-detail__header h2 {
+    font-size: 21px;
   }
 
   .site-footer {
