@@ -460,12 +460,18 @@ a:focus-visible {
   font-size: 11px;
 }
 
-.type-specimen__eyebrow {
+.brief-summary__top span:last-child,
+.brief-summary__kicker,
+.brief-summary__label {
   color: var(--accent);
 }
 
-.type-specimen__main {
+.brief-summary__slogan {
   color: var(--accent-soft);
+}
+
+.brief-summary__label {
+  color: var(--accent-support);
 }
 
 /* ----- Подвал ----- */

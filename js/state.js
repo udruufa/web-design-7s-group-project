@@ -1,10 +1,10 @@
 export const DEFAULT_STATE = Object.freeze({
   // --- Бриф ---
-  name: "Название бренда",
-  slogan: "Слоган бренда",
-  audience: "Описание целевой аудитории",
-  goal: "Цель бренда",
-  character: "Характер бренда",
+  name: "EAZE",
+  slogan: "Двигайся в своём ритме.",
+  audience: "Люди 25–35 лет, спортсмены и сторонники активного образа жизни",
+  goal: "Объединить стиль, комфорт и универсальность",
+  character: "Динамичный, уверенный, современный, вдохновляющий",
 
   // --- Цвет ---
   paletteId: "light",
@@ -16,14 +16,14 @@ export const DEFAULT_STATE = Object.freeze({
   previewText: "«Создано ради движения.»",
 
   // --- Макеты ---
-  layoutId: "layout-1"
+  layoutId: "hero-banner"
 });
 
 // Допустимые значения. При добавлении палитры/шрифта/макета в модулях
 // не забудьте добавить его id и сюда.
 const ALLOWED_PALETTES = new Set(["light", "energy", "flow"]);
 const ALLOWED_FONTS = new Set(["Manrope", "Golos Text"]);
-const ALLOWED_LAYOUTS = new Set(["layout-1", "layout-2", "layout-3"]);
+const ALLOWED_LAYOUTS = new Set(["hero-banner", "split-poster", "pulse-poster"]);
 const ALLOWED_WEIGHTS = [400, 500, 600, 700, 800];
 const STATE_KEYS = Object.keys(DEFAULT_STATE);
 
