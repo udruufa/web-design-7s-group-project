@@ -578,11 +578,3 @@ a:focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
-
-body.is-printing {
-  transition: none !important;
-}
-
-#print-book {
-  display: none;
-}
