@@ -2,6 +2,11 @@
   width: min(440px, 100%);
 }
 
+/* Печатный блок со всеми макетами: на экране скрыт, показывается только в css/print.css */
+.print-sheet {
+  display: none;
+}
+
 .poster-stage {
   width: min(100%, 1120px);
   margin: 0 auto;

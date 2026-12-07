@@ -578,3 +578,11 @@ a:focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+body.is-printing {
+  transition: none !important;
+}
+
+/* Печатный брендбук не должен занимать место в обычном интерфейсе. */
+#print-book {
+  display: none;
+}

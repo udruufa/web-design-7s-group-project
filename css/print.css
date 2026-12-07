@@ -1,0 +1,303 @@
+/**
+ * Печатная версия (подключается с media="print", после остальных стилей).
+ * Скрывает настройки, оставляет текст страницы и показывает все макеты:
+ * по одному плакату на страницу A4 в альбомной ориентации.
+ */
+
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+/* Тема страницы в печати всегда светлая: белая бумага и чёрный текст,
+   даже если выбрана палитра Energy (белый текст на чёрном).
+   !important нужен, потому что тема выставляется inline-стилем на <html>. */
+:root {
+  --page-bg: #FFFFFF !important;
+  --page-text: #000000 !important;
+}
+
+html,
+body {
+  min-width: 0;
+  min-height: 0;
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* Цвета плакатов должны печататься как есть, иначе браузер уберёт заливки,
+   и светлый текст на тёмных зонах станет невидимым. */
+.poster,
+.poster * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- Что скрываем: настройки и интерактив ---------- */
+.main-nav,
+.header-actions,
+.storage-row,
+.layout-toolbar,
+.poster-stage,
+.poster-footnote,
+.button {
+  display: none !important;
+}
+
+/* ---------- Что оставляем: текст страницы ---------- */
+.app-shell {
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  display: block;
+}
+
+.site-header {
+  min-height: 0;
+  padding: 0 0 4mm;
+  border-bottom: 1px solid #000000;
+}
+
+.main-content {
+  padding: 6mm 0 0;
+}
+
+.page-section {
+  gap: 5mm;
+}
+
+.page-heading {
+  max-width: none;
+  gap: 2mm;
+}
+
+.eyebrow {
+  color: #000000;
+}
+
+.page-heading h1 {
+  font-size: 30px;
+}
+
+.page-lead {
+  max-width: none;
+  font-size: 13px;
+  opacity: 1;
+}
+
+.site-footer {
+  min-height: 0;
+  padding: 4mm 0 0;
+  opacity: 1;
+}
+
+/* ---------- Макеты: все варианты, по одному на страницу ---------- */
+.print-sheet {
+  display: block;
+}
+
+.print-page {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-page + .print-page {
+  break-before: page;
+  page-break-before: always;
+}
+
+.print-page__label {
+  margin: 0 0 2mm;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.print-sheet .poster {
+  /* 235 мм ≈ 888 px: плакат и заголовок страницы помещаются на один лист */
+  width: 235mm;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  box-shadow: none;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Мелкие подписи плаката: чуть крупнее экранных 9px, чтобы читались на бумаге */
+.print-sheet .poster-topline,
+.print-sheet .poster-bottomline,
+.print-sheet .poster-overline,
+.print-sheet .poster-graphic-index,
+.print-sheet .poster-split__vertical {
+  font-size: 10px;
+}
+
+.print-sheet .poster-topline,
+.print-sheet .poster-bottomline {
+  min-height: 40px;
+  padding: 0 28px;
+}
+
+/* Размеры заголовков заданы в px, а не в vw: в печати vw считается от листа,
+   и пропорции плаката поплыли бы. Значения ≈ 0,8 от экранных. */
+.print-sheet .poster-hero__body {
+  padding: 28px;
+}
+
+.print-sheet .poster-hero__copy h2 {
+  margin-top: 14px;
+  font-size: 96px;
+}
+
+.print-sheet .poster-hero__graphic {
+  min-height: 0;
+}
+
+.print-sheet .poster-tagline {
+  margin-top: 14px;
+}
+
+.print-sheet .poster-split__visual {
+  min-height: 0;
+}
+
+.print-sheet .poster-split__graphic {
+  inset: 72px -40px 32px -16px;
+}
+
+.print-sheet .poster-split__copy {
+  padding: 32px 30px 28px;
+}
+
+.print-sheet .poster-split__copy h2 {
+  margin-top: 20px;
+  font-size: 72px;
+}
+
+.print-sheet .poster-stamp {
+  width: 52px;
+  height: 52px;
+  margin-top: 20px;
+}
+
+.print-sheet .poster-pulse__main {
+  padding: 24px 28px 8px;
+}
+
+.print-sheet .poster-pulse__main h2 {
+  margin-top: 14px;
+  font-size: 88px;
+}
+
+.print-sheet .poster-pulse__graphic {
+  height: 84px;
+  margin: 0 28px 14px;
+}
+
+
+#print-book { display: none; }
+
+/* Итоговый брендбук: печатается независимо от открытого раздела интерфейса. */
+@media print {
+  html, body {
+    min-width: 0 !important;
+    background: #fff !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  body * { visibility: hidden !important; }
+  /* Убираем из потока обычные секции сайта: печатный блок должен
+     располагаться в документе естественно, чтобы браузер мог разбивать
+     его на страницы без обрезания содержимого. */
+  .app-shell > :not(#print-book) { display: none !important; }
+  #print-book, #print-book * { visibility: visible !important; }
+
+  .app-shell {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #print-book {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    color: #000;
+    background: #fff;
+    font-family: Arial, sans-serif;
+  }
+
+  .print-book__intro {
+    margin-bottom: 12mm;
+    padding-bottom: 5mm;
+    border-bottom: 1px solid #000;
+  }
+  .print-book__intro .eyebrow { color: #000 !important; font-size: 10px; }
+  .print-book__intro h1 { margin: 4mm 0; font-size: 32px; letter-spacing: -.04em; }
+  .print-book__intro p:last-child { margin: 0; font-size: 12px; }
+
+  .print-book__brief, .print-book__settings {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 10mm;
+  }
+  .print-book__brief h2, .print-book__settings h2, .print-book__layouts > h2 {
+    margin: 0 0 5mm;
+    font-size: 20px;
+  }
+  .print-book dl { margin: 0; }
+  .print-book__field, .print-book__parameter {
+    display: grid;
+    grid-template-columns: 48mm 1fr;
+    gap: 5mm;
+    padding: 3mm 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 12px;
+    line-height: 1.45;
+    break-inside: avoid;
+  }
+  .print-book dt { font-weight: 700; }
+  .print-book dd { margin: 0; overflow-wrap: anywhere; }
+
+  .print-book__layouts {
+    break-before: page;
+    page-break-before: always;
+  }
+  .print-book__layouts > h2 { margin-bottom: 4mm; }
+  .print-book .print-sheet { display: block !important; }
+  .print-book .print-page { break-inside: avoid; page-break-inside: avoid; }
+  .print-book .print-page + .print-page {
+    break-before: page;
+    page-break-before: always;
+  }
+  .print-book .poster {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    aspect-ratio: 16 / 9;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* Внутренние сетки и flex-блоки плаката могут сжиматься в пределах
+     листа, а не увеличивать высоту постера и обрезаться по overflow. */
+  .print-book .poster-hero__body,
+  .print-book .poster-pulse__main,
+  .print-book .poster-split__visual,
+  .print-book .poster-split__copy {
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+}
