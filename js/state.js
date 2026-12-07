@@ -1,38 +1,26 @@
 /**
  * Единый источник состояния приложения.
  * Все страницы читают данные из store и отправляют изменения через setState().
- *
- * Чтобы добавить новое поле в общую модель:
- *   1) добавьте его в DEFAULT_STATE;
- *   2) добавьте проверку в normalizeState().
  */
 
 export const DEFAULT_STATE = Object.freeze({
-  // --- Бриф ---
-  name: "Название бренда",
-  slogan: "Слоган бренда",
-  audience: "Описание целевой аудитории",
-  goal: "Цель бренда",
-  character: "Характер бренда",
-
-  // --- Цвет ---
-  paletteId: "palette-1",
-
-  // --- Типографика ---
-  fontId: "font-1",
+  name: "EAZE",
+  slogan: "Двигайся в своём ритме.",
+  audience: "Люди 25–35 лет, спортсмены и сторонники активного образа жизни",
+  goal: "Объединить стиль, комфорт и универсальность",
+  character: "Динамичный, уверенный, современный, вдохновляющий",
+  // Значение light оставлено как в заданных демоданных; в интерфейсе оно называется Essential.
+  paletteId: "light",
+  fontId: "Golos Text",
   fontSize: 16,
   fontWeight: 400,
-  previewText: "Пример текста для предпросмотра",
-
-  // --- Макеты ---
-  layoutId: "layout-1"
+  layoutId: "hero-banner",
+  previewText: "«Создано ради движения.»"
 });
 
-// Допустимые значения. При добавлении палитры/шрифта/макета в модулях
-// не забудьте добавить его id и сюда.
-const ALLOWED_PALETTES = new Set(["palette-1", "palette-2", "palette-3"]);
-const ALLOWED_FONTS = new Set(["font-1", "font-2"]);
-const ALLOWED_LAYOUTS = new Set(["layout-1", "layout-2", "layout-3"]);
+const ALLOWED_PALETTES = new Set(["light", "energy", "flow"]);
+const ALLOWED_FONTS = new Set(["Manrope", "Golos Text"]);
+const ALLOWED_LAYOUTS = new Set(["hero-banner", "split-poster", "pulse-poster"]);
 const ALLOWED_WEIGHTS = [400, 500, 600, 700, 800];
 const STATE_KEYS = Object.keys(DEFAULT_STATE);
 
@@ -64,7 +52,7 @@ export function normalizeState(candidate = {}) {
   safe.fontWeight = nearestWeight(merged.fontWeight);
   safe.layoutId = ALLOWED_LAYOUTS.has(merged.layoutId) ? merged.layoutId : DEFAULT_STATE.layoutId;
 
-  // Не допускаем появления полей, не входящих в общую модель.
+  // Не допускаем появления полей, не входящих в согласованную общую модель.
   return Object.fromEntries(STATE_KEYS.map((key) => [key, safe[key]]));
 }
 
@@ -72,16 +60,15 @@ export function createStore(initialState = DEFAULT_STATE) {
   let currentState = normalizeState(initialState);
   const listeners = new Set();
 
-  function getState() {
-    return { ...currentState };
-  }
-
   function notify() {
     const snapshot = getState();
     listeners.forEach((listener) => listener(snapshot));
   }
 
-  /** Частичное обновление: store.setState({ name: "Новое имя" }) */
+  function getState() {
+    return { ...currentState };
+  }
+
   function setState(patch) {
     if (!patch || typeof patch !== "object") return getState();
     currentState = normalizeState({ ...currentState, ...patch });
@@ -89,7 +76,6 @@ export function createStore(initialState = DEFAULT_STATE) {
     return getState();
   }
 
-  /** Полная замена состояния (загрузка черновика). */
   function replaceState(nextState) {
     currentState = normalizeState(nextState);
     notify();

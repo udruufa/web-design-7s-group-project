@@ -1,29 +1,11 @@
-/* ==========================================================================
-   layouts.css — страница «Макеты»
-   Три плейсхолдер-композиции: .poster--one, .poster--two, .poster--three.
-   Цвета и шрифты приходят из CSS-переменных --poster-* (см. layouts.js).
-   ========================================================================== */
-
-/* ----- Панель выбора ----- */
-
-.layout-toolbar {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.field--inline {
+.layout-toolbar .field--inline {
   width: min(440px, 100%);
 }
 
-.layout-toolbar__note {
-  padding-bottom: 12px;
-  color: #666666;
-  font-size: 12px;
+/* Печатный блок со всеми макетами: на экране скрыт, показывается только в css/print.css */
+.print-sheet {
+  display: none;
 }
-
-/* ----- Общие элементы плаката ----- */
 
 .poster-stage {
   width: min(100%, 1120px);
@@ -33,15 +15,16 @@
 .poster {
   position: relative;
   width: 100%;
-  min-height: 520px;
+  min-height: 560px;
   aspect-ratio: 16 / 9;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--poster-ink) 30%, transparent);
+  border: 1px solid rgba(0, 0, 0, .14);
   border-radius: 4px;
   background: var(--poster-bg);
   color: var(--poster-ink);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, .12);
 }
 
 .poster-topline,
@@ -64,9 +47,9 @@
 }
 
 .poster-topline strong {
-  font-family: var(--font-heading);
-  font-size: 18px;
-  letter-spacing: -.03em;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 19px;
+  letter-spacing: -.06em;
 }
 
 .poster-bottomline {
@@ -81,21 +64,9 @@
   letter-spacing: .15em;
 }
 
-.poster h2 {
-  margin: 20px 0 0;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  letter-spacing: -.05em;
-  line-height: .9;
-}
-
-.poster h2 span {
-  color: var(--poster-accent);
-}
-
 .poster-tagline {
   margin: 20px 0 0;
-  font-family: var(--poster-body-font, var(--font-ui));
+  font-family: var(--poster-body-font, "Golos Text", Arial, sans-serif);
   font-size: clamp(14px, var(--poster-body-size, 16px), 28px);
   font-weight: var(--poster-body-weight, 700);
   line-height: 1.4;
@@ -103,137 +74,185 @@
 
 .poster-caption {
   margin: 8px 0 0;
-  font-family: var(--poster-body-font, var(--font-ui));
+  font-family: var(--poster-body-font, "Golos Text", Arial, sans-serif);
   font-size: clamp(12px, calc(var(--poster-body-size, 16px) * .75), 18px);
   font-weight: var(--poster-body-weight, 400);
   line-height: 1.5;
   opacity: .7;
 }
 
-/* Заглушка изображения: пунктирная рамка с диагоналями */
-.placeholder-box {
-  position: relative;
+.poster-lines {
   width: 100%;
   height: 100%;
-  min-height: 160px;
-  display: grid;
-  place-items: center;
-  border: 2px dashed color-mix(in srgb, currentColor 45%, transparent);
-  color: inherit;
-  background:
-    linear-gradient(to top right, transparent calc(50% - 1px), color-mix(in srgb, currentColor 28%, transparent) 50%, transparent calc(50% + 1px)),
-    linear-gradient(to bottom right, transparent calc(50% - 1px), color-mix(in srgb, currentColor 28%, transparent) 50%, transparent calc(50% + 1px));
+  display: block;
+  overflow: visible;
 }
 
-.placeholder-box span {
-  padding: 4px 10px;
+/* 01 — большая типографика слева, движущаяся графика справа */
+.poster--hero {
   background: var(--poster-bg);
-  color: var(--poster-ink);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
 }
 
-.poster-footnote {
-  margin: 16px 0 0;
-  opacity: .6;
-  text-align: center;
-}
-
-/* ----- Макет 1: текст слева, графика справа ----- */
-
-.poster-one__body {
+.poster-hero__body {
+  position: relative;
   flex: 1;
   min-height: 0;
-  padding: 32px;
+  padding: 40px 32px;
   display: grid;
   grid-template-columns: 1.1fr .9fr;
-  align-items: stretch;
-  gap: 24px;
+  align-items: center;
+  gap: 20px;
 }
 
-.poster-one__copy {
+.poster-hero__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.poster-hero__copy h2 {
+  margin: 20px 0 0;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(64px, 9.2vw, 128px);
+  font-weight: 800;
+  letter-spacing: -.095em;
+  line-height: .78;
+}
+
+.poster-hero__copy h2 span {
+  color: var(--poster-accent);
+}
+
+.poster-hero__graphic {
+  position: relative;
+  height: 100%;
+  min-height: 300px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
-.poster-one__copy h2 {
-  font-size: clamp(48px, 7vw, 96px);
+.poster-hero__graphic .poster-lines {
+  position: absolute;
+  inset: 0;
 }
 
-.poster-one__graphic {
-  min-height: 240px;
+.poster-graphic-index {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  z-index: 1;
+  color: var(--poster-ink);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
 }
 
-/* ----- Макет 2: визуальная и текстовая колонки ----- */
-
-.poster--two {
+/* 02 — асимметричное деление плаката на цветовую и текстовую зоны */
+.poster--split {
   display: grid;
   grid-template-columns: 1fr .92fr;
+  background: var(--poster-accent);
+  color: var(--poster-accent-text, #000000);
 }
 
-.poster-two__visual {
+.poster-split__visual {
+  position: relative;
+  min-height: 560px;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background: var(--poster-ink);
   color: var(--poster-bg);
 }
 
-.poster-two__visual .poster-topline {
-  border-color: color-mix(in srgb, var(--poster-bg) 30%, transparent);
+.poster-split__visual .poster-topline {
+  border-color: rgba(255, 255, 255, .28);
 }
 
-.poster-two__visual .placeholder-box span {
-  background: var(--poster-ink);
+.poster-split__graphic {
+  position: absolute;
+  inset: 88px -48px 40px -20px;
+  display: flex;
+  align-items: center;
+  transform: rotate(-8deg) scale(1.15);
+}
+
+.poster-split__graphic .poster-lines {
+  height: 100%;
+}
+
+.poster-split__vertical {
+  position: absolute;
+  left: 32px;
+  bottom: 24px;
+  z-index: 1;
   color: var(--poster-bg);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
-.poster-two__graphic {
-  flex: 1;
-  padding: 24px 32px 32px;
-}
-
-.poster-two__copy {
+.poster-split__copy {
+  position: relative;
   min-width: 0;
-  padding: 40px 36px;
+  padding: 48px 36px 36px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
   background: var(--poster-accent);
-  color: var(--poster-accent-text);
+  color: var(--poster-accent-text, #000000);
 }
 
-.poster-two__copy .poster-overline {
+.poster-split__copy .poster-overline {
   color: inherit;
   opacity: .72;
 }
 
-.poster-two__copy h2 {
-  margin-top: 28px;
-  font-size: clamp(40px, 5.5vw, 76px);
+.poster-split__copy h2 {
+  margin: 32px 0 0;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(56px, 7vw, 94px);
+  font-weight: 800;
+  letter-spacing: -.09em;
+  line-height: .8;
+}
+
+.poster-split__copy h2 em {
+  color: var(--poster-bg);
+  font-style: normal;
+}
+
+.poster-split__copy .poster-caption {
+  opacity: .8;
 }
 
 .poster-stamp {
-  width: 56px;
-  height: 56px;
-  margin-top: 28px;
+  width: 64px;
+  height: 64px;
+  margin-top: 32px;
   display: grid;
   place-items: center;
   border: 1px solid currentColor;
   border-radius: 50%;
-  font-family: var(--font-heading);
+  font-family: "Manrope", Arial, sans-serif;
   font-size: 15px;
   font-weight: 800;
 }
 
-/* ----- Макет 3: по центру + полоса графики ----- */
+/* 03 — центрированная композиция и волновой ритм в нижней части */
+.poster--pulse {
+  background: var(--poster-bg);
+}
 
-.poster-three__main {
+.poster-pulse__main {
+  position: relative;
+  z-index: 1;
   flex: 1;
-  padding: 32px 32px 16px;
+  padding: 36px 32px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -241,48 +260,78 @@
   text-align: center;
 }
 
-.poster-three__main h2 {
-  font-size: clamp(48px, 7vw, 92px);
+.poster-pulse__main h2 {
+  margin: 20px 0 0;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(64px, 9vw, 116px);
+  font-weight: 800;
+  letter-spacing: -.1em;
+  line-height: .77;
 }
 
-.poster-three__graphic {
-  height: 96px;
+.poster-pulse__main h2 span {
+  color: var(--poster-accent);
+}
+
+.poster-pulse__main .poster-tagline {
+  margin-top: 20px;
+}
+
+.poster-pulse__graphic {
+  height: 108px;
   margin: 0 32px 20px;
+  overflow: hidden;
+  opacity: .85;
 }
 
-.poster-three__graphic .placeholder-box {
-  min-height: 0;
+.poster-pulse__graphic .poster-lines {
+  height: 100%;
 }
 
-/* ----- Адаптив ----- */
+.poster--pulse .poster-bottomline {
+  color: var(--poster-ink);
+}
+
+.poster-footnote {
+  margin: 16px 0 0;
+  color: var(--page-text);
+  opacity: .6;
+  text-align: center;
+}
 
 @media (max-width: 850px) {
   .poster {
     min-height: 460px;
   }
 
-  .poster-one__body {
-    padding: 24px;
+  .poster-hero__body {
+    padding: 32px 24px;
   }
 
-  .poster-two__copy {
-    padding: 28px 24px;
+  .poster-hero__copy h2 {
+    font-size: clamp(54px, 10vw, 84px);
+  }
+
+  .poster-hero__graphic {
+    min-height: 240px;
+  }
+
+  .poster-split__visual {
+    min-height: 460px;
+  }
+
+  .poster-split__copy {
+    padding: 32px 24px;
+  }
+
+  .poster-split__copy h2 {
+    font-size: clamp(48px, 8vw, 68px);
   }
 }
 
 @media (max-width: 600px) {
-  .layout-toolbar {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .layout-toolbar__note {
-    padding-bottom: 0;
-  }
-
   .poster {
-    min-height: 600px;
+    min-height: 640px;
     aspect-ratio: auto;
   }
 
@@ -297,44 +346,54 @@
     display: none;
   }
 
-  .poster-one__body {
+  .poster-hero__body {
     grid-template-columns: 1fr;
-    padding: 24px 16px 16px;
-    gap: 16px;
+    padding: 32px 20px 20px;
+    gap: 8px;
   }
 
-  .poster-one__copy h2 {
-    font-size: clamp(44px, 14vw, 72px);
+  .poster-hero__copy h2 {
+    font-size: clamp(58px, 16vw, 84px);
   }
 
-  .poster--two {
+  .poster-hero__graphic {
+    min-height: 190px;
+  }
+
+  .poster--split {
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: 1fr .92fr;
   }
 
-  .poster-two__graphic {
-    padding: 16px;
+  .poster-split__visual {
+    min-height: 280px;
   }
 
-  .poster-two__copy {
-    padding: 24px 16px;
+  .poster-split__copy {
+    min-height: 340px;
+    padding: 24px;
   }
 
-  .poster-two__copy h2 {
-    margin-top: 16px;
-    font-size: 48px;
+  .poster-split__copy h2 {
+    margin-top: 20px;
+    font-size: 64px;
   }
 
-  .poster-three__main {
-    padding: 24px 16px 12px;
+  .poster-split__vertical {
+    left: 16px;
+    bottom: 16px;
   }
 
-  .poster-three__main h2 {
-    font-size: clamp(44px, 14vw, 72px);
+  .poster-pulse__main {
+    padding: 32px 16px 16px;
   }
 
-  .poster-three__graphic {
-    height: 80px;
+  .poster-pulse__main h2 {
+    font-size: clamp(58px, 17vw, 84px);
+  }
+
+  .poster-pulse__graphic {
+    height: 88px;
     margin-right: 16px;
     margin-left: 16px;
   }

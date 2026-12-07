@@ -1,27 +1,15 @@
-/**
- * Точка входа: hash-роутер, подключение store, кнопки сохранения/загрузки/сброса.
- *
- * Контракт страницы (js/modules/<page>.js) — три функции:
- *   render<Page>(state)        -> строка HTML
- *   bind<Page>(root, store)    -> навешивает обработчики, возвращает функцию очистки
- *   update<Page>(root, state)  -> точечно обновляет DOM при изменении состояния
- *
- * Чтобы добавить новую страницу:
- *   1) создайте js/modules/<page>.js с тремя функциями выше;
- *   2) импортируйте их здесь и добавьте в объект `pages`;
- *   3) добавьте ссылку с data-route="<page>" в навигацию index.html.
- */
 import { DEFAULT_STATE, createStore } from "./state.js";
 import { readDraft, saveDraft, clearDraft } from "./storage.js";
 import { getPalette } from "./modules/colors.js";
 import { renderBrief, bindBrief, updateBrief } from "./modules/brief.js";
 import { renderColors, bindColors, updateColors } from "./modules/colors.js";
 import { renderTypography, bindTypography, updateTypography } from "./modules/typography.js";
-import { renderLayouts, bindLayouts, updateLayouts } from "./modules/layouts.js";
+import { renderLayouts, bindLayouts, updateLayouts, renderPrintBook } from "./modules/layouts.js";
 
 const pageRoot = document.querySelector("#page-root");
 const statusNode = document.querySelector("#storage-status");
 const navLinks = [...document.querySelectorAll("[data-route]")];
+const printBook = document.querySelector("#print-book");
 
 const initialRead = readDraft();
 const store = createStore(initialRead.ok && initialRead.found ? initialRead.state : DEFAULT_STATE);
@@ -37,13 +25,18 @@ let activePage = "brief";
 let cleanupActivePage = () => { };
 let lastStatusKind = initialRead.ok ? "success" : "error";
 
+function updatePrintBook(state) {
+  if (!printBook) return;
+  const markup = renderPrintBook(state);
+  printBook.innerHTML = markup.slice(markup.indexOf(">") + 1, markup.lastIndexOf("</section>"));
+}
+
 function setStatus(message, kind = "success") {
   lastStatusKind = kind;
   statusNode.textContent = message;
   statusNode.dataset.kind = kind;
 }
 
-/** Переносит активную палитру в CSS-переменные :root. */
 function applyTheme(state) {
   const palette = getPalette(state.paletteId);
   const root = document.documentElement;
@@ -82,6 +75,7 @@ function renderRoute(route = currentRoute()) {
 store.subscribe((state) => {
   applyTheme(state);
   pages[activePage].update(pageRoot, state);
+  updatePrintBook(state);
   if (lastStatusKind === "success") setStatus("Есть несохранённые изменения.", "pending");
 });
 
@@ -110,5 +104,11 @@ document.querySelector("#reset-button").addEventListener("click", () => {
   setStatus(result.message, result.ok ? "success" : "error");
 });
 
+updatePrintBook(store.getState());
 renderRoute();
 setStatus(initialRead.message, initialRead.ok ? "success" : "error");
+
+// Убираем CSS-переход фона на время печати: он может проявляться белым
+// кадром при возврате из системного диалога. DOM страницы не заменяется.
+window.addEventListener("beforeprint", () => document.body.classList.add("is-printing"));
+window.addEventListener("afterprint", () => document.body.classList.remove("is-printing"));
