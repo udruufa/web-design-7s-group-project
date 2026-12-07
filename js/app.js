@@ -4,12 +4,11 @@ import { getPalette } from "./modules/colors.js";
 import { renderBrief, bindBrief, updateBrief } from "./modules/brief.js";
 import { renderColors, bindColors, updateColors } from "./modules/colors.js";
 import { renderTypography, bindTypography, updateTypography } from "./modules/typography.js";
-import { renderLayouts, bindLayouts, updateLayouts, renderPrintBook } from "./modules/layouts.js";
+import { renderLayouts, bindLayouts, updateLayouts } from "./modules/layouts.js";
 
 const pageRoot = document.querySelector("#page-root");
 const statusNode = document.querySelector("#storage-status");
 const navLinks = [...document.querySelectorAll("[data-route]")];
-const printBook = document.querySelector("#print-book");
 
 const initialRead = readDraft();
 const store = createStore(initialRead.ok && initialRead.found ? initialRead.state : DEFAULT_STATE);
@@ -24,12 +23,6 @@ const pages = {
 let activePage = "brief";
 let cleanupActivePage = () => { };
 let lastStatusKind = initialRead.ok ? "success" : "error";
-
-function updatePrintBook(state) {
-  if (!printBook) return;
-  const markup = renderPrintBook(state);
-  printBook.innerHTML = markup.slice(markup.indexOf(">") + 1, markup.lastIndexOf("</section>"));
-}
 
 function setStatus(message, kind = "success") {
   lastStatusKind = kind;
@@ -75,7 +68,6 @@ function renderRoute(route = currentRoute()) {
 store.subscribe((state) => {
   applyTheme(state);
   pages[activePage].update(pageRoot, state);
-  updatePrintBook(state);
   if (lastStatusKind === "success") setStatus("Есть несохранённые изменения.", "pending");
 });
 
@@ -104,11 +96,5 @@ document.querySelector("#reset-button").addEventListener("click", () => {
   setStatus(result.message, result.ok ? "success" : "error");
 });
 
-updatePrintBook(store.getState());
 renderRoute();
 setStatus(initialRead.message, initialRead.ok ? "success" : "error");
-
-// Убираем CSS-переход фона на время печати: он может проявляться белым
-// кадром при возврате из системного диалога. DOM страницы не заменяется.
-window.addEventListener("beforeprint", () => document.body.classList.add("is-printing"));
-window.addEventListener("afterprint", () => document.body.classList.remove("is-printing"));
