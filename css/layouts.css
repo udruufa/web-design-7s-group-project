@@ -2,7 +2,6 @@
   width: min(440px, 100%);
 }
 
-/* Печатный блок со всеми макетами: на экране скрыт, показывается только в css/print.css */
 .print-sheet {
   display: none;
 }
@@ -116,7 +115,6 @@
   font-weight: 800;
   letter-spacing: -.095em;
   line-height: .78;
-}
 
 .poster-hero__copy h2 span {
   color: var(--poster-accent);
@@ -148,7 +146,6 @@
   letter-spacing: .13em;
 }
 
-/* 02 — асимметричное деление плаката на цветовую и текстовую зоны */
 .poster--split {
   display: grid;
   grid-template-columns: 1fr .92fr;
@@ -267,7 +264,6 @@
   font-weight: 800;
   letter-spacing: -.1em;
   line-height: .77;
-}
 
 .poster-pulse__main h2 span {
   color: var(--poster-accent);
